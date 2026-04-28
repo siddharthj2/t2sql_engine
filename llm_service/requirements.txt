@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+langchain
+langchain-openai
+chromadb
+psycopg2-binary
+python-dotenv
+requests
+onnxruntime
+langgraph
+

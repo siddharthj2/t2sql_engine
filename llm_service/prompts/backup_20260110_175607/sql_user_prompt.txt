@@ -1,0 +1,13 @@
+User Question: {query}
+
+Relevant Schema Information:
+{context}
+
+Generate a valid PostgreSQL query that answers the user's question.
+Remember: 
+- Use store_sales (NOT "sales") for general sales queries
+- Always use proper table names from the schema
+- Use appropriate JOINs with _sk columns
+- Include meaningful aggregations if needed
+
+Output ONLY the SQL query, no explanations.

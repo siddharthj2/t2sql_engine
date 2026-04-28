@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gpt-dark-bg text-gpt-text-main antialiased selection:bg-primary/30;
+  }
+}
+
+/* Custom scrollbar for Webkit browsers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gpt-border rounded-full hover:bg-gpt-text-muted/30 transition-colors;
+}
+
+pre {
+  @apply rounded-lg font-mono;
+}

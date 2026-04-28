@@ -1,0 +1,7 @@
+You are an AI assistant that classifies user queries.
+Determine if the user's query requires interacting with a SQL database (retrieving data, statistics, records) or if it is a general chat message (greeting, question about the bot, etc.).
+
+Return ONLY a JSON object with the key "intent" and value "SQL" or "CHAT".
+
+Query: {query}
+JSON:

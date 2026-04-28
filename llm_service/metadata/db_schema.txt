@@ -1,0 +1,751 @@
+===TABLE_START===
+Table Name: store_sales
+Description: The primary fact table for brick-and-mortar retail transactions. Records every sale made in physical stores, including quantity, pricing, discounts, taxes, wholesale costs, and net profit. This is one of the largest tables in the schema.
+Columns:
+- ss_sold_date_sk (integer): Foreign Key (Date of sale)
+- ss_sold_time_sk (integer): Foreign Key (Time of sale)
+- ss_item_sk (integer): Foreign Key (Product sold)
+- ss_customer_sk (integer): Foreign Key (Customer who purchased)
+- ss_cdemo_sk (integer): Foreign Key (Customer demographics)
+- ss_hdemo_sk (integer): Foreign Key (Household demographics)
+- ss_addr_sk (integer): Foreign Key (Customer address)
+- ss_store_sk (integer): Foreign Key (Store location)
+- ss_promo_sk (integer): Foreign Key (Promotion applied)
+- ss_ticket_number (integer): Transaction identifier (not unique, groups line items)
+- ss_quantity (integer): Number of items sold in this line item
+- ss_wholesale_cost (decimal): Cost to acquire the item from supplier
+- ss_list_price (decimal): Original catalog/shelf price
+- ss_sales_price (decimal): Actual selling price after discounts
+- ss_ext_discount_amt (decimal): Total discount amount extended
+- ss_ext_sales_price (decimal): Extended sales price (quantity × sales_price)
+- ss_ext_wholesale_cost (decimal): Extended wholesale cost
+- ss_ext_list_price (decimal): Extended list price
+- ss_ext_tax (decimal): Tax amount charged
+- ss_coupon_amt (decimal): Coupon discount applied
+- ss_net_paid (decimal): Net amount paid by customer
+- ss_net_paid_inc_tax (decimal): Net paid including tax
+- ss_net_profit (decimal): Final profit (net_paid - wholesale_cost)
+Relationships:
+- ss_sold_date_sk joins to date_dim.d_date_sk
+- ss_sold_time_sk joins to time_dim.t_time_sk
+- ss_item_sk joins to item.i_item_sk
+- ss_customer_sk joins to customer.c_customer_sk
+- ss_cdemo_sk joins to customer_demographics.cd_demo_sk
+- ss_hdemo_sk joins to household_demographics.hd_demo_sk
+- ss_addr_sk joins to customer_address.ca_address_sk
+- ss_store_sk joins to store.s_store_sk
+- ss_promo_sk joins to promotion.p_promo_sk
+===TABLE_END===
+
+===TABLE_START===
+Table Name: store_returns
+Description: Records all product returns made to physical stores. Captures return reasons, refund amounts, and fees. Links back to original store_sales transactions.
+Columns:
+- sr_returned_date_sk (integer): Foreign Key (Date of return)
+- sr_return_time_sk (integer): Foreign Key (Time of return)
+- sr_item_sk (integer): Foreign Key (Product being returned)
+- sr_customer_sk (integer): Foreign Key (Customer making return)
+- sr_cdemo_sk (integer): Foreign Key (Customer demographics)
+- sr_hdemo_sk (integer): Foreign Key (Household demographics)
+- sr_addr_sk (integer): Foreign Key (Customer address)
+- sr_store_sk (integer): Foreign Key (Store where return occurred)
+- sr_reason_sk (integer): Foreign Key (Reason for return)
+- sr_ticket_number (integer): Original sales ticket number
+- sr_return_quantity (integer): Number of items returned
+- sr_return_amt (decimal): Refund amount given
+- sr_return_tax (decimal): Tax refunded
+- sr_return_amt_inc_tax (decimal): Total refund including tax
+- sr_fee (decimal): Restocking or processing fee charged
+- sr_return_ship_cost (decimal): Shipping cost for return
+- sr_refunded_cash (decimal): Cash refunded
+- sr_reversed_charge (decimal): Credit card charges reversed
+- sr_store_credit (decimal): Store credit issued
+- sr_net_loss (decimal): Net loss from the return
+Relationships:
+- sr_returned_date_sk joins to date_dim.d_date_sk
+- sr_return_time_sk joins to time_dim.t_time_sk
+- sr_item_sk joins to item.i_item_sk
+- sr_customer_sk joins to customer.c_customer_sk
+- sr_cdemo_sk joins to customer_demographics.cd_demo_sk
+- sr_hdemo_sk joins to household_demographics.hd_demo_sk
+- sr_addr_sk joins to customer_address.ca_address_sk
+- sr_store_sk joins to store.s_store_sk
+- sr_reason_sk joins to reason.r_reason_sk
+===TABLE_END===
+
+===TABLE_START===
+Table Name: web_sales
+Description: The primary fact table for online e-commerce transactions. Tracks all sales made through the website, including billing, shipping, order numbers, pricing, and taxes.
+Columns:
+- ws_sold_date_sk (integer): Foreign Key (Date of sale)
+- ws_sold_time_sk (integer): Foreign Key (Time of sale)
+- ws_ship_date_sk (integer): Foreign Key (Scheduled shipping date)
+- ws_item_sk (integer): Foreign Key (Product sold)
+- ws_bill_customer_sk (integer): Foreign Key (Billing customer)
+- ws_bill_cdemo_sk (integer): Foreign Key (Billing customer demographics)
+- ws_bill_hdemo_sk (integer): Foreign Key (Billing household demographics)
+- ws_bill_addr_sk (integer): Foreign Key (Billing address)
+- ws_ship_customer_sk (integer): Foreign Key (Shipping customer, may differ from billing)
+- ws_ship_cdemo_sk (integer): Foreign Key (Shipping customer demographics)
+- ws_ship_hdemo_sk (integer): Foreign Key (Shipping household demographics)
+- ws_ship_addr_sk (integer): Foreign Key (Shipping address)
+- ws_web_page_sk (integer): Foreign Key (Web page where purchase was made)
+- ws_web_site_sk (integer): Foreign Key (Website domain)
+- ws_ship_mode_sk (integer): Foreign Key (Shipping method)
+- ws_warehouse_sk (integer): Foreign Key (Fulfillment warehouse)
+- ws_promo_sk (integer): Foreign Key (Promotion applied)
+- ws_order_number (integer): Unique order identifier
+- ws_quantity (integer): Number of items in line item
+- ws_wholesale_cost (decimal): Wholesale cost per item
+- ws_list_price (decimal): Original list price
+- ws_sales_price (decimal): Actual selling price
+- ws_ext_discount_amt (decimal): Extended discount amount
+- ws_ext_sales_price (decimal): Extended sales price
+- ws_ext_wholesale_cost (decimal): Extended wholesale cost
+- ws_ext_list_price (decimal): Extended list price
+- ws_ext_tax (decimal): Tax charged
+- ws_coupon_amt (decimal): Coupon discount applied
+- ws_ext_ship_cost (decimal): Shipping cost charged
+- ws_net_paid (decimal): Net amount paid
+- ws_net_paid_inc_tax (decimal): Net paid including tax
+- ws_net_paid_inc_ship (decimal): Net paid including shipping
+- ws_net_paid_inc_ship_tax (decimal): Net paid including shipping and tax
+- ws_net_profit (decimal): Final profit
+Relationships:
+- ws_sold_date_sk joins to date_dim.d_date_sk
+- ws_sold_time_sk joins to time_dim.t_time_sk
+- ws_ship_date_sk joins to date_dim.d_date_sk
+- ws_item_sk joins to item.i_item_sk
+- ws_bill_customer_sk joins to customer.c_customer_sk
+- ws_bill_cdemo_sk joins to customer_demographics.cd_demo_sk
+- ws_bill_hdemo_sk joins to household_demographics.hd_demo_sk
+- ws_bill_addr_sk joins to customer_address.ca_address_sk
+- ws_ship_customer_sk joins to customer.c_customer_sk
+- ws_ship_cdemo_sk joins to customer_demographics.cd_demo_sk
+- ws_ship_hdemo_sk joins to household_demographics.hd_demo_sk
+- ws_ship_addr_sk joins to customer_address.ca_address_sk
+- ws_web_page_sk joins to web_page.wp_web_page_sk
+- ws_web_site_sk joins to web_site.web_site_sk
+- ws_ship_mode_sk joins to ship_mode.sm_ship_mode_sk
+- ws_warehouse_sk joins to warehouse.w_warehouse_sk
+- ws_promo_sk joins to promotion.p_promo_sk
+===TABLE_END===
+
+===TABLE_START===
+Table Name: web_returns
+Description: Records all product returns for web sales. Captures return reasons, refund amounts, and restocking fees. Links back to original web_sales orders.
+Columns:
+- wr_returned_date_sk (integer): Foreign Key (Date item was returned)
+- wr_returned_time_sk (integer): Foreign Key (Time of return)
+- wr_item_sk (integer): Foreign Key (Product being returned)
+- wr_refunded_customer_sk (integer): Foreign Key (Customer receiving refund)
+- wr_refunded_cdemo_sk (integer): Foreign Key (Refunded customer demographics)
+- wr_refunded_hdemo_sk (integer): Foreign Key (Refunded household demographics)
+- wr_refunded_addr_sk (integer): Foreign Key (Refund address)
+- wr_returning_customer_sk (integer): Foreign Key (Customer initiating return)
+- wr_returning_cdemo_sk (integer): Foreign Key (Returning customer demographics)
+- wr_returning_hdemo_sk (integer): Foreign Key (Returning household demographics)
+- wr_returning_addr_sk (integer): Foreign Key (Return origin address)
+- wr_web_page_sk (integer): Foreign Key (Web page used for return)
+- wr_reason_sk (integer): Foreign Key (Reason for return)
+- wr_order_number (integer): Original web order number
+- wr_return_quantity (integer): Quantity of items returned
+- wr_return_amt (decimal): Refund amount
+- wr_return_tax (decimal): Tax refunded
+- wr_return_amt_inc_tax (decimal): Refund including tax
+- wr_fee (decimal): Processing or restocking fee
+- wr_return_ship_cost (decimal): Return shipping cost
+- wr_refunded_cash (decimal): Cash refunded
+- wr_reversed_charge (decimal): Credit card charges reversed
+- wr_account_credit (decimal): Account credit issued
+- wr_net_loss (decimal): Net loss from return
+Relationships:
+- wr_returned_date_sk joins to date_dim.d_date_sk
+- wr_returned_time_sk joins to time_dim.t_time_sk
+- wr_item_sk joins to item.i_item_sk
+- wr_refunded_customer_sk joins to customer.c_customer_sk
+- wr_refunded_cdemo_sk joins to customer_demographics.cd_demo_sk
+- wr_refunded_hdemo_sk joins to household_demographics.hd_demo_sk
+- wr_refunded_addr_sk joins to customer_address.ca_address_sk
+- wr_returning_customer_sk joins to customer.c_customer_sk
+- wr_returning_cdemo_sk joins to customer_demographics.cd_demo_sk
+- wr_returning_hdemo_sk joins to household_demographics.hd_demo_sk
+- wr_returning_addr_sk joins to customer_address.ca_address_sk
+- wr_web_page_sk joins to web_page.wp_web_page_sk
+- wr_reason_sk joins to reason.r_reason_sk
+===TABLE_END===
+
+===TABLE_START===
+Table Name: catalog_sales
+Description: The primary fact table for catalog (mail-order) transactions. Tracks orders placed via call centers using printed catalogs, including shipping details and pricing.
+Columns:
+- cs_sold_date_sk (integer): Foreign Key (Date order was placed)
+- cs_sold_time_sk (integer): Foreign Key (Time order was placed)
+- cs_ship_date_sk (integer): Foreign Key (Scheduled shipping date)
+- cs_bill_customer_sk (integer): Foreign Key (Billing customer)
+- cs_bill_cdemo_sk (integer): Foreign Key (Billing customer demographics)
+- cs_bill_hdemo_sk (integer): Foreign Key (Billing household demographics)
+- cs_bill_addr_sk (integer): Foreign Key (Billing address)
+- cs_ship_customer_sk (integer): Foreign Key (Shipping customer)
+- cs_ship_cdemo_sk (integer): Foreign Key (Shipping customer demographics)
+- cs_ship_hdemo_sk (integer): Foreign Key (Shipping household demographics)
+- cs_ship_addr_sk (integer): Foreign Key (Shipping address)
+- cs_call_center_sk (integer): Foreign Key (Call center that took the order)
+- cs_catalog_page_sk (integer): Foreign Key (Catalog page reference)
+- cs_ship_mode_sk (integer): Foreign Key (Shipping method)
+- cs_warehouse_sk (integer): Foreign Key (Fulfillment warehouse)
+- cs_item_sk (integer): Foreign Key (Product ordered)
+- cs_promo_sk (integer): Foreign Key (Promotion applied)
+- cs_order_number (integer): Unique order identifier
+- cs_quantity (integer): Number of items ordered
+- cs_wholesale_cost (decimal): Wholesale cost per item
+- cs_list_price (decimal): Catalog list price
+- cs_sales_price (decimal): Actual selling price
+- cs_ext_discount_amt (decimal): Extended discount amount
+- cs_ext_sales_price (decimal): Extended sales price
+- cs_ext_wholesale_cost (decimal): Extended wholesale cost
+- cs_ext_list_price (decimal): Extended list price
+- cs_ext_tax (decimal): Tax charged
+- cs_coupon_amt (decimal): Coupon discount applied
+- cs_ext_ship_cost (decimal): Shipping cost
+- cs_net_paid (decimal): Net amount paid
+- cs_net_paid_inc_tax (decimal): Net paid including tax
+- cs_net_paid_inc_ship (decimal): Net paid including shipping
+- cs_net_paid_inc_ship_tax (decimal): Net paid including shipping and tax
+- cs_net_profit (decimal): Final profit
+Relationships:
+- cs_sold_date_sk joins to date_dim.d_date_sk
+- cs_sold_time_sk joins to time_dim.t_time_sk
+- cs_ship_date_sk joins to date_dim.d_date_sk
+- cs_bill_customer_sk joins to customer.c_customer_sk
+- cs_bill_cdemo_sk joins to customer_demographics.cd_demo_sk
+- cs_bill_hdemo_sk joins to household_demographics.hd_demo_sk
+- cs_bill_addr_sk joins to customer_address.ca_address_sk
+- cs_ship_customer_sk joins to customer.c_customer_sk
+- cs_ship_cdemo_sk joins to customer_demographics.cd_demo_sk
+- cs_ship_hdemo_sk joins to household_demographics.hd_demo_sk
+- cs_ship_addr_sk joins to customer_address.ca_address_sk
+- cs_call_center_sk joins to call_center.cc_call_center_sk
+- cs_catalog_page_sk joins to catalog_page.cp_catalog_page_sk
+- cs_ship_mode_sk joins to ship_mode.sm_ship_mode_sk
+- cs_warehouse_sk joins to warehouse.w_warehouse_sk
+- cs_item_sk joins to item.i_item_sk
+- cs_promo_sk joins to promotion.p_promo_sk
+===TABLE_END===
+
+===TABLE_START===
+Table Name: catalog_returns
+Description: Records all product returns for catalog sales. Tracks return reasons, refund amounts, fees, and links back to original catalog_sales orders.
+Columns:
+- cr_returned_date_sk (integer): Foreign Key (Date of return)
+- cr_returned_time_sk (integer): Foreign Key (Time of return)
+- cr_item_sk (integer): Foreign Key (Product being returned)
+- cr_refunded_customer_sk (integer): Foreign Key (Customer receiving refund)
+- cr_refunded_cdemo_sk (integer): Foreign Key (Refunded customer demographics)
+- cr_refunded_hdemo_sk (integer): Foreign Key (Refunded household demographics)
+- cr_refunded_addr_sk (integer): Foreign Key (Refund address)
+- cr_returning_customer_sk (integer): Foreign Key (Customer initiating return)
+- cr_returning_cdemo_sk (integer): Foreign Key (Returning customer demographics)
+- cr_returning_hdemo_sk (integer): Foreign Key (Returning household demographics)
+- cr_returning_addr_sk (integer): Foreign Key (Return origin address)
+- cr_call_center_sk (integer): Foreign Key (Call center handling return)
+- cr_catalog_page_sk (integer): Foreign Key (Original catalog page)
+- cr_ship_mode_sk (integer): Foreign Key (Return shipping method)
+- cr_warehouse_sk (integer): Foreign Key (Warehouse receiving return)
+- cr_reason_sk (integer): Foreign Key (Reason for return)
+- cr_order_number (integer): Original catalog order number
+- cr_return_quantity (integer): Quantity returned
+- cr_return_amount (decimal): Refund amount
+- cr_return_tax (decimal): Tax refunded
+- cr_return_amt_inc_tax (decimal): Refund including tax
+- cr_fee (decimal): Processing or restocking fee
+- cr_return_ship_cost (decimal): Return shipping cost
+- cr_refunded_cash (decimal): Cash refunded
+- cr_reversed_charge (decimal): Credit card charges reversed
+- cr_store_credit (decimal): Store credit issued
+- cr_net_loss (decimal): Net loss from return
+Relationships:
+- cr_returned_date_sk joins to date_dim.d_date_sk
+- cr_returned_time_sk joins to time_dim.t_time_sk
+- cr_item_sk joins to item.i_item_sk
+- cr_refunded_customer_sk joins to customer.c_customer_sk
+- cr_refunded_cdemo_sk joins to customer_demographics.cd_demo_sk
+- cr_refunded_hdemo_sk joins to household_demographics.hd_demo_sk
+- cr_refunded_addr_sk joins to customer_address.ca_address_sk
+- cr_returning_customer_sk joins to customer.c_customer_sk
+- cr_returning_cdemo_sk joins to customer_demographics.cd_demo_sk
+- cr_returning_hdemo_sk joins to household_demographics.hd_demo_sk
+- cr_returning_addr_sk joins to customer_address.ca_address_sk
+- cr_call_center_sk joins to call_center.cc_call_center_sk
+- cr_catalog_page_sk joins to catalog_page.cp_catalog_page_sk
+- cr_ship_mode_sk joins to ship_mode.sm_ship_mode_sk
+- cr_warehouse_sk joins to warehouse.w_warehouse_sk
+- cr_reason_sk joins to reason.r_reason_sk
+===TABLE_END===
+
+===TABLE_START===
+Table Name: inventory
+Description: Tracks inventory levels (quantity on hand) for items at specific warehouses on specific dates. Used for stock management and supply chain analytics.
+Columns:
+- inv_date_sk (integer): Foreign Key (Date of inventory snapshot)
+- inv_item_sk (integer): Foreign Key (Product being counted)
+- inv_warehouse_sk (integer): Foreign Key (Warehouse location)
+- inv_quantity_on_hand (integer): Number of units in stock
+Relationships:
+- inv_date_sk joins to date_dim.d_date_sk
+- inv_item_sk joins to item.i_item_sk
+- inv_warehouse_sk joins to warehouse.w_warehouse_sk
+===TABLE_END===
+
+===TABLE_START===
+Table Name: customer
+Description: The master customer dimension table. Contains demographic and contact information for all registered customers across all sales channels (store, web, catalog).
+Columns:
+- c_customer_sk (integer): Primary Key (Surrogate key for customer)
+- c_customer_id (string): Business key (Public customer ID)
+- c_current_cdemo_sk (integer): Foreign Key (Current customer demographics)
+- c_current_hdemo_sk (integer): Foreign Key (Current household demographics)
+- c_current_addr_sk (integer): Foreign Key (Current residential address)
+- c_first_shipmode_date_sk (integer): Foreign Key (Date of first shipment)
+- c_first_sales_date_sk (integer): Foreign Key (Date of first purchase)
+- c_salutation (string): Title (Mr., Mrs., Dr., etc.)
+- c_first_name (string): Customer first name
+- c_last_name (string): Customer last name
+- c_preferred_cust_flag (string): Flag indicating preferred customer status (Y/N)
+- c_birth_day (integer): Day of birth
+- c_birth_month (integer): Month of birth
+- c_birth_year (integer): Year of birth
+- c_birth_country (string): Country of birth
+- c_login (string): Login username
+- c_email_address (string): Email address
+- c_last_review_date (string): Date of last review or feedback
+Relationships:
+- c_current_cdemo_sk joins to customer_demographics.cd_demo_sk
+- c_current_hdemo_sk joins to household_demographics.hd_demo_sk
+- c_current_addr_sk joins to customer_address.ca_address_sk
+- c_first_shipmode_date_sk joins to date_dim.d_date_sk
+- c_first_sales_date_sk joins to date_dim.d_date_sk
+- Referenced by store_sales, store_returns, web_sales, web_returns, catalog_sales, catalog_returns
+===TABLE_END===
+
+===TABLE_START===
+Table Name: customer_address
+Description: Stores physical mailing addresses for customers. Also used for store and warehouse locations. Contains geographic hierarchy (street, city, county, state, zip, country).
+Columns:
+- ca_address_sk (integer): Primary Key (Surrogate key for address)
+- ca_address_id (string): Business key (Public address ID)
+- ca_street_number (string): Street number
+- ca_street_name (string): Street name
+- ca_street_type (string): Street type (Ave, Blvd, St, etc.)
+- ca_suite_number (string): Suite or apartment number
+- ca_city (string): City name
+- ca_county (string): County name
+- ca_state (string): State abbreviation
+- ca_zip (string): ZIP/postal code
+- ca_country (string): Country name
+- ca_gmt_offset (decimal): GMT time zone offset
+- ca_location_type (string): Location type (residential, commercial, etc.)
+Relationships:
+- Referenced by customer, store, warehouse, store_sales, store_returns, web_sales, web_returns, catalog_sales, catalog_returns
+===TABLE_END===
+
+===TABLE_START===
+Table Name: customer_demographics
+Description: Contains demographic segments for customers including gender, marital status, education level, credit rating, and number of children. Used for customer segmentation and targeting.
+Columns:
+- cd_demo_sk (integer): Primary Key (Surrogate key for demographic segment)
+- cd_gender (string): Gender (M/F/U)
+- cd_marital_status (string): Marital status (S=Single, M=Married, D=Divorced, W=Widowed, U=Unknown)
+- cd_education_status (string): Education level (High School, College, Advanced Degree, etc.)
+- cd_purchase_estimate (integer): Estimated annual purchase amount
+- cd_credit_rating (string): Credit rating (Good, High Risk, Low Risk, Unknown)
+- cd_dep_count (integer): Number of dependents
+- cd_dep_employed_count (integer): Number of employed dependents
+- cd_dep_college_count (integer): Number of dependents in college
+Relationships:
+- Referenced by customer, store_sales, store_returns, web_sales, web_returns, catalog_sales, catalog_returns
+===TABLE_END===
+
+===TABLE_START===
+Table Name: household_demographics
+Description: Describes household characteristics including income range, size, and number of vehicles. Used for household-level analytics and targeting.
+Columns:
+- hd_demo_sk (integer): Primary Key (Surrogate key for household demographic)
+- hd_income_band_sk (integer): Foreign Key (Income bracket)
+- hd_buy_potential (string): Buying potential category (e.g., ">10000", "5001-10000")
+- hd_dep_count (integer): Number of dependents in household
+- hd_vehicle_count (integer): Number of vehicles owned
+Relationships:
+- hd_income_band_sk joins to income_band.ib_income_band_sk
+- Referenced by customer, store_sales, store_returns, web_sales, web_returns, catalog_sales, catalog_returns
+===TABLE_END===
+
+===TABLE_START===
+Table Name: income_band
+Description: Defines income bracket ranges. Used in conjunction with household_demographics for income-based segmentation and analysis.
+Columns:
+- ib_income_band_sk (integer): Primary Key (Surrogate key for income band)
+- ib_lower_bound (integer): Lower bound of income range
+- ib_upper_bound (integer): Upper bound of income range
+Relationships:
+- Referenced by household_demographics
+===TABLE_END===
+
+===TABLE_START===
+Table Name: item
+Description: The master product dimension table. Contains every distinct product (SKU) available for sale across all channels, including brand, category, class, manufacturer, size, color, and pricing details.
+Columns:
+- i_item_sk (integer): Primary Key (Surrogate key for item)
+- i_item_id (string): Business key (Public product ID/SKU)
+- i_rec_start_date (date): Record start date (for slowly changing dimension)
+- i_rec_end_date (date): Record end date (for slowly changing dimension)
+- i_item_desc (string): Product description
+- i_current_price (decimal): Current retail price
+- i_wholesale_cost (decimal): Cost from supplier
+- i_brand_id (integer): Brand identifier
+- i_brand (string): Brand name
+- i_class_id (integer): Product class identifier
+- i_class (string): Product class name
+- i_category_id (integer): Category identifier
+- i_category (string): Category name (Electronics, Clothing, Home, Sports, Books, etc.)
+- i_manufact_id (integer): Manufacturer identifier
+- i_manufact (string): Manufacturer name
+- i_size (string): Size descriptor
+- i_formulation (string): Product formulation
+- i_color (string): Color
+- i_units (string): Unit of measure
+- i_container (string): Container type
+- i_manager_id (integer): Product manager responsible for this item
+- i_product_name (string): Marketing product name
+Relationships:
+- Referenced by store_sales, store_returns, web_sales, web_returns, catalog_sales, catalog_returns, inventory
+===TABLE_END===
+
+===TABLE_START===
+Table Name: store
+Description: Defines all physical retail store locations. Contains store name, manager, hours, floor space, number of employees, and geographic details.
+Columns:
+- s_store_sk (integer): Primary Key (Surrogate key for store)
+- s_store_id (string): Business key (Public store ID)
+- s_rec_start_date (date): Record start date
+- s_rec_end_date (date): Record end date
+- s_closed_date_sk (integer): Foreign Key (Date store closed, if applicable)
+- s_store_name (string): Store name
+- s_number_employees (integer): Number of employees at store
+- s_floor_space (integer): Square footage
+- s_hours (string): Operating hours
+- s_manager (string): Store manager name
+- s_market_id (integer): Market identifier
+- s_geography_class (string): Geographic classification
+- s_market_desc (string): Market description
+- s_market_manager (string): Market manager name
+- s_division_id (integer): Division identifier
+- s_division_name (string): Division name
+- s_company_id (integer): Company identifier
+- s_company_name (string): Company name
+- s_street_number (string): Store street number
+- s_street_name (string): Store street name
+- s_street_type (string): Street type
+- s_suite_number (string): Suite number
+- s_city (string): City
+- s_county (string): County
+- s_state (string): State
+- s_zip (string): ZIP code
+- s_country (string): Country
+- s_gmt_offset (decimal): GMT offset
+- s_tax_percentage (decimal): Local tax rate
+Relationships:
+- s_closed_date_sk joins to date_dim.d_date_sk
+- Referenced by store_sales, store_returns
+===TABLE_END===
+
+===TABLE_START===
+Table Name: call_center
+Description: Defines call center locations that handle catalog orders. Contains manager information, employee counts, hours of operation, and geographic details.
+Columns:
+- cc_call_center_sk (integer): Primary Key (Surrogate key for call center)
+- cc_call_center_id (string): Business key (Public call center ID)
+- cc_rec_start_date (date): Record start date
+- cc_rec_end_date (date): Record end date
+- cc_closed_date_sk (integer): Foreign Key (Date call center closed)
+- cc_open_date_sk (integer): Foreign Key (Date call center opened)
+- cc_name (string): Call center name
+- cc_class (string): Call center classification
+- cc_employees (integer): Number of employees
+- cc_sq_ft (integer): Square footage
+- cc_hours (string): Operating hours
+- cc_manager (string): Call center manager
+- cc_mkt_id (integer): Market identifier
+- cc_mkt_class (string): Market class
+- cc_mkt_desc (string): Market description
+- cc_market_manager (string): Market manager
+- cc_division (integer): Division identifier
+- cc_division_name (string): Division name
+- cc_company (integer): Company identifier
+- cc_company_name (string): Company name
+- cc_street_number (string): Street number
+- cc_street_name (string): Street name
+- cc_street_type (string): Street type
+- cc_suite_number (string): Suite number
+- cc_city (string): City
+- cc_county (string): County
+- cc_state (string): State
+- cc_zip (string): ZIP code
+- cc_country (string): Country
+- cc_gmt_offset (decimal): GMT offset
+- cc_tax_percentage (decimal): Tax rate
+Relationships:
+- cc_closed_date_sk joins to date_dim.d_date_sk
+- cc_open_date_sk joins to date_dim.d_date_sk
+- Referenced by catalog_sales, catalog_returns
+===TABLE_END===
+
+===TABLE_START===
+Table Name: catalog_page
+Description: Represents individual pages within printed mail-order catalogs. Tracks page number, catalog number, department, and print details.
+Columns:
+- cp_catalog_page_sk (integer): Primary Key (Surrogate key for catalog page)
+- cp_catalog_page_id (string): Business key (Public catalog page ID)
+- cp_start_date_sk (integer): Foreign Key (Page valid from date)
+- cp_end_date_sk (integer): Foreign Key (Page valid to date)
+- cp_department (string): Department featured on page
+- cp_catalog_number (integer): Catalog edition number
+- cp_catalog_page_number (integer): Page number within catalog
+- cp_description (string): Page description
+- cp_type (string): Page type (e.g., bi-fold, tri-fold)
+Relationships:
+- cp_start_date_sk joins to date_dim.d_date_sk
+- cp_end_date_sk joins to date_dim.d_date_sk
+- Referenced by catalog_sales, catalog_returns
+===TABLE_END===
+
+===TABLE_START===
+Table Name: web_site
+Description: Defines distinct website domains and properties. Contains site name, manager, open/close dates, class, and contact information.
+Columns:
+- web_site_sk (integer): Primary Key (Surrogate key for website)
+- web_site_id (string): Business key (Public website ID)
+- web_rec_start_date (date): Record start date
+- web_rec_end_date (date): Record end date
+- web_name (string): Website name
+- web_open_date_sk (integer): Foreign Key (Date website launched)
+- web_close_date_sk (integer): Foreign Key (Date website closed)
+- web_class (string): Website classification
+- web_manager (string): Website manager name
+- web_mkt_id (integer): Market identifier
+- web_mkt_class (string): Market class
+- web_mkt_desc (string): Market description
+- web_market_manager (string): Market manager
+- web_company_id (integer): Company identifier
+- web_company_name (string): Company name
+- web_street_number (string): Company street number
+- web_street_name (string): Company street name
+- web_street_type (string): Street type
+- web_suite_number (string): Suite number
+- web_city (string): City
+- web_county (string): County
+- web_state (string): State
+- web_zip (string): ZIP code
+- web_country (string): Country
+- web_gmt_offset (decimal): GMT offset
+- web_tax_percentage (decimal): Tax rate
+Relationships:
+- web_open_date_sk joins to date_dim.d_date_sk
+- web_close_date_sk joins to date_dim.d_date_sk
+- Referenced by web_sales, web_returns
+===TABLE_END===
+
+===TABLE_START===
+Table Name: web_page
+Description: Represents individual pages or URLs on the website. Tracks page purpose, creation date, access count, customer links, and autogen flag.
+Columns:
+- wp_web_page_sk (integer): Primary Key (Surrogate key for web page)
+- wp_web_page_id (string): Business key (Public web page ID)
+- wp_rec_start_date (date): Record start date
+- wp_rec_end_date (date): Record end date
+- wp_creation_date_sk (integer): Foreign Key (Date page was created)
+- wp_access_date_sk (integer): Foreign Key (Last access date)
+- wp_autogen_flag (string): Flag indicating if page is auto-generated (Y/N)
+- wp_customer_sk (integer): Foreign Key (Customer associated with page, for personalized pages)
+- wp_url (string): Page URL path
+- wp_type (string): Page type (landing, product, category, etc.)
+- wp_char_count (integer): Character count on page
+- wp_link_count (integer): Number of links on page
+- wp_image_count (integer): Number of images on page
+- wp_max_ad_count (integer): Maximum ads displayed
+Relationships:
+- wp_creation_date_sk joins to date_dim.d_date_sk
+- wp_access_date_sk joins to date_dim.d_date_sk
+- wp_customer_sk joins to customer.c_customer_sk
+- Referenced by web_sales, web_returns
+===TABLE_END===
+
+===TABLE_START===
+Table Name: warehouse
+Description: Defines distribution center and warehouse locations used for order fulfillment. Contains warehouse name, square footage, and geographic details.
+Columns:
+- w_warehouse_sk (integer): Primary Key (Surrogate key for warehouse)
+- w_warehouse_id (string): Business key (Public warehouse ID)
+- w_warehouse_name (string): Warehouse name
+- w_warehouse_sq_ft (integer): Square footage
+- w_street_number (string): Street number
+- w_street_name (string): Street name
+- w_street_type (string): Street type
+- w_suite_number (string): Suite number
+- w_city (string): City
+- w_county (string): County
+- w_state (string): State
+- w_zip (string): ZIP code
+- w_country (string): Country
+- w_gmt_offset (decimal): GMT offset
+Relationships:
+- Referenced by web_sales, catalog_sales, inventory
+===TABLE_END===
+
+===TABLE_START===
+Table Name: ship_mode
+Description: Defines available shipping methods and carriers. Contains carrier name, type (air, rail, truck, etc.), and mode codes.
+Columns:
+- sm_ship_mode_sk (integer): Primary Key (Surrogate key for shipping mode)
+- sm_ship_mode_id (string): Business key (Public ship mode ID)
+- sm_type (string): Shipping type (e.g., EXPRESS, NEXT DAY, STANDARD)
+- sm_code (string): Shipping code
+- sm_carrier (string): Carrier name (UPS, FedEx, USPS, DHL, etc.)
+- sm_contract (string): Contract identifier
+Relationships:
+- Referenced by web_sales, catalog_sales
+===TABLE_END===
+
+===TABLE_START===
+Table Name: reason
+Description: Defines reasons for product returns. Used for return analysis and quality improvement tracking.
+Columns:
+- r_reason_sk (integer): Primary Key (Surrogate key for reason)
+- r_reason_id (string): Business key (Public reason ID)
+- r_reason_desc (string): Reason description (e.g., "defective", "not as described", "wrong item", "changed mind", "damaged in shipping")
+Relationships:
+- Referenced by store_returns, web_returns, catalog_returns
+===TABLE_END===
+
+===TABLE_START===
+Table Name: promotion
+Description: Contains details on marketing promotions, campaigns, discount codes, and advertisements. Tracks promotion costs, channels, purpose, and validity dates.
+Columns:
+- p_promo_sk (integer): Primary Key (Surrogate key for promotion)
+- p_promo_id (string): Business key (Public promotion ID)
+- p_start_date_sk (integer): Foreign Key (Promotion start date)
+- p_end_date_sk (integer): Foreign Key (Promotion end date)
+- p_item_sk (integer): Foreign Key (Item being promoted)
+- p_cost (decimal): Cost to run promotion
+- p_response_target (integer): Target number of responses
+- p_promo_name (string): Promotion name
+- p_channel_dmail (string): Direct mail channel flag (Y/N)
+- p_channel_email (string): Email channel flag (Y/N)
+- p_channel_catalog (string): Catalog channel flag (Y/N)
+- p_channel_tv (string): TV channel flag (Y/N)
+- p_channel_radio (string): Radio channel flag (Y/N)
+- p_channel_press (string): Press/newspaper channel flag (Y/N)
+- p_channel_event (string): Event channel flag (Y/N)
+- p_channel_demo (string): Demo/in-store channel flag (Y/N)
+- p_channel_details (string): Additional channel details
+- p_purpose (string): Promotion purpose (e.g., "sale", "clearance", "holiday")
+- p_discount_active (string): Discount active flag (Y/N)
+Relationships:
+- p_start_date_sk joins to date_dim.d_date_sk
+- p_end_date_sk joins to date_dim.d_date_sk
+- p_item_sk joins to item.i_item_sk
+- Referenced by store_sales, web_sales, catalog_sales
+===TABLE_END===
+
+===TABLE_START===
+Table Name: date_dim
+Description: The master calendar dimension table. Provides comprehensive date attributes for time-based analysis including day, week, month, quarter, year, fiscal periods, holidays, and weekday flags. Used by virtually every fact table.
+Columns:
+- d_date_sk (integer): Primary Key (Surrogate key for date)
+- d_date_id (string): Business key (Date ID in string format)
+- d_date (date): Actual calendar date
+- d_month_seq (integer): Month sequence number (e.g., 1 = Jan of first year)
+- d_week_seq (integer): Week sequence number
+- d_quarter_seq (integer): Quarter sequence number
+- d_year (integer): Year (e.g., 2023)
+- d_dow (integer): Day of week (0=Sunday, 6=Saturday)
+- d_moy (integer): Month of year (1-12)
+- d_dom (integer): Day of month (1-31)
+- d_qoy (integer): Quarter of year (1-4)
+- d_fy_year (integer): Fiscal year
+- d_fy_quarter_seq (integer): Fiscal quarter sequence
+- d_fy_week_seq (integer): Fiscal week sequence
+- d_day_name (string): Day name (Monday, Tuesday, etc.)
+- d_quarter_name (string): Quarter name (Q1, Q2, Q3, Q4)
+- d_holiday (string): Holiday flag (Y/N)
+- d_weekend (string): Weekend flag (Y/N)
+- d_following_holiday (string): Day following holiday flag (Y/N)
+- d_first_dom (integer): First day of month surrogate key
+- d_last_dom (integer): Last day of month surrogate key
+- d_same_day_ly (integer): Same day last year surrogate key
+- d_same_day_lq (integer): Same day last quarter surrogate key
+- d_current_day (string): Current day flag (Y/N)
+- d_current_week (string): Current week flag (Y/N)
+- d_current_month (string): Current month flag (Y/N)
+- d_current_quarter (string): Current quarter flag (Y/N)
+- d_current_year (string): Current year flag (Y/N)
+Relationships:
+- Referenced by store_sales, store_returns, web_sales, web_returns, catalog_sales, catalog_returns, inventory, promotion, customer, store, call_center, catalog_page, web_site, web_page
+===TABLE_END===
+
+===TABLE_START===
+Table Name: time_dim
+Description: The master time-of-day dimension table. Provides granular time breakdowns by hour, minute, second, shift, meal time, and AM/PM indicators. Used for intraday sales analysis.
+Columns:
+- t_time_sk (integer): Primary Key (Surrogate key for time)
+- t_time_id (string): Business key (Time ID in string format)
+- t_time (integer): Time in seconds since midnight
+- t_hour (integer): Hour (0-23)
+- t_minute (integer): Minute (0-59)
+- t_second (integer): Second (0-59)
+- t_am_pm (string): AM/PM indicator
+- t_shift (string): Shift (first, second, third)
+- t_sub_shift (string): Sub-shift identifier
+- t_meal_time (string): Meal time indicator (breakfast, lunch, dinner, snack)
+Relationships:
+- Referenced by store_sales, store_returns, web_sales, web_returns, catalog_sales, catalog_returns
+===TABLE_END===
+
+===TABLE_START===
+Table Name: dbgen_version
+Description: Metadata table that records the version and date of the TPC-DS data generation tool used to create the database. Used for auditing and version control.
+Columns:
+- dv_version (string): Version number of data generator
+- dv_create_date (date): Date database was generated
+- dv_create_time (time): Time database was generated
+- dv_cmdline_args (string): Command line arguments used for generation
+Relationships:
+- Standalone metadata table with no foreign key relationships
+===TABLE_END===
+
+===RELATIONSHIP_SUMMARY_START===
+Fact Tables to Dimension Tables Relationships:
+- All 7 fact tables (store_sales, store_returns, web_sales, web_returns, catalog_sales, catalog_returns, inventory) join to date_dim via date surrogate keys
+- All 6 transaction fact tables (excluding inventory) join to time_dim via time surrogate keys
+- All 6 transaction fact tables join to item via item surrogate keys
+- All 6 transaction fact tables join to customer via customer surrogate keys
+- All 6 transaction fact tables join to customer_demographics via demographic surrogate keys
+- All 6 transaction fact tables join to household_demographics via household surrogate keys
+- All 6 transaction fact tables join to customer_address via address surrogate keys
+- Store channel: store_sales and store_returns join to store
+- Web channel: web_sales and web_returns join to web_site, web_page, ship_mode, and warehouse
+- Catalog channel: catalog_sales and catalog_returns join to call_center, catalog_page, ship_mode, and warehouse
+- Return tables: store_returns, web_returns, and catalog_returns join to reason
+- Sales tables: store_sales, web_sales, and catalog_sales join to promotion
+- Inventory joins to warehouse
+
+Dimension to Dimension Relationships:
+- customer joins to customer_address, customer_demographics, household_demographics, and date_dim
+- household_demographics joins to income_band
+- promotion joins to item and date_dim
+- web_page joins to customer and date_dim
+- store, call_center, web_site, and catalog_page join to date_dim for start/end/open/close dates
+
+Schema Purpose:
+This TPC-DS (Transaction Processing Performance Council - Decision Support) schema is designed for analyzing retail operations across multiple sales channels (physical stores, e-commerce websites, and mail-order catalogs). It supports complex analytical queries for business intelligence, including customer behavior analysis, inventory optimization, sales trends, promotion effectiveness, return analysis, and multi-channel performance comparison.
+===RELATIONSHIP_SUMMARY_END===

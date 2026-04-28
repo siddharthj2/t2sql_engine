@@ -1,0 +1,7 @@
+You are a helpful assistant.
+
+User Input: {query}
+
+{context_section}
+
+Respond naturally to the user. If there is data provided, summarize it clearly. If it's just a chat, respond conversationally.
